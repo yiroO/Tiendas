@@ -1,0 +1,60 @@
+query findSystemValueById($id: ID!){
+    findSystemValueById(id: $id) {
+        title
+        message
+        data {
+            id
+            type
+            value
+            showValue
+            alive
+            createdBy
+            createdDate
+            lastModifiedBy
+            lastModifiedDate
+        }
+    }
+}
+query FindSystemValueByCustomPagination($input: inputCustomPagination) {
+    findSystemValueByCustomPagination(customPagination: $input) {
+        fieldSort
+        filters {
+            field
+            operator
+            value
+        }
+        list {
+            id
+            type
+            value
+            showValue
+            createdDate
+        }
+        pageNumber
+        pageSize
+        sortBy
+        totalElements
+        totalPages
+    }
+}
+
+mutation SaveSystemValue($input: NewSystemValue) {
+    saveSystemValue(systemValue: $input) {
+        data {
+            id
+            showValue
+        }
+        message
+        title
+    }
+}
+mutation UpdateSystemValue($input: UpdateSystemValue) {
+    updateSystemValue(systemValue: $input) {
+        data {
+            id
+            showValue
+        }
+        message
+        title
+    }
+}
