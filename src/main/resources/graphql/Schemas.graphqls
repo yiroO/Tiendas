@@ -1,0 +1,56 @@
+type Filter {
+    field: String
+    operator: String
+    value: String
+}
+
+input inputFilter {
+    field: String
+    operator: String
+    value: String
+}
+
+input inputCustomPagination {
+    pageNumber: Int = 0
+    pageSize: Int = 25
+    fieldSort: String = "id"
+    sortBy: String = "asc"
+    filters: [inputFilter]
+    totalPages: Int
+    totalElements: Int
+}
+
+type Query {
+    findUserById(id: ID!): BaseResponseUser
+    findRoleById(id: ID!): BaseResponseRole
+    findBranchById(id: ID!): BaseResponseBranch
+    findAddressById(id: ID!): BaseResponseAddress
+    findSystemValueById(id: ID!): BaseResponseSystemValue
+    findCollaboratorById(id: ID!): BaseResponseCollaborator
+    findBranchByCostCenter(costCenter: String!): BaseResponseBranch
+
+    findUserByCustomPagination(customPagination: inputCustomPagination): CustomPaginationUser
+    findRoleByCustomPagination(customPagination: inputCustomPagination): CustomPaginationRole
+    findBranchByCustomPagination(customPagination: inputCustomPagination): CustomPaginationBranch
+    findAddressByCustomPagination(customPagination: inputCustomPagination): CustomPaginationAddress
+    findSystemValueByCustomPagination(customPagination: inputCustomPagination): CustomPaginationSystemValue
+    findCollaboratorByCustomPagination(customPagination: inputCustomPagination): CustomPaginationCollaborator
+}
+
+type Mutation {
+    login(user: AuthRequest): BaseResponseAuth!
+
+    saveUser(user: NewUser): BaseResponseUser!
+    saveRole(role: NewRole): BaseResponseRole!
+    saveBranch(branch: NewBranch): BaseResponseBranch!
+    saveAddress(address: NewAddress): BaseResponseAddress!
+    saveSystemValue(systemValue: NewSystemValue): BaseResponseSystemValue!
+    saveCollaborator(collaborator: NewCollaborator): BaseResponseCollaborator!
+
+    UpdateUser(user: UpdateUser): BaseResponseUser
+    updateRole(role: UpdateRole): BaseResponseRole
+    updateBranch(branch: UpdateBranch): BaseResponseBranch
+    updateAddress(address: UpdateAddress): BaseResponseAddress
+    updateSystemValue(systemValue: UpdateSystemValue): BaseResponseSystemValue
+    updateCollaborator(collaborator: UpdateCollaborator): BaseResponseCollaborator
+}

@@ -1,0 +1,16 @@
+type Auth {
+    user: User!
+    token: String!
+}
+
+type BaseResponseAuth {
+    title: String!
+    message: String
+    data: Auth
+}
+
+input AuthRequest {
+    user: String!
+    password: String!
+}
+

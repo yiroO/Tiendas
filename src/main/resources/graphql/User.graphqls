@@ -1,0 +1,76 @@
+type User {
+    id: ID!
+    email: String!
+    username: String!
+    roles: [Role]
+    branches: [Branch]
+    collaborator: Collaborator
+    superUser: Boolean!
+    alive: Boolean
+    createdBy: String
+    createdDate: String
+    lastModifiedBy: String
+    lastModifiedDate: String
+}
+
+type BaseResponseUser {
+    title: String!
+    message: String
+    data: User
+}
+
+type CustomPaginationUser {
+    pageNumber: Int
+    pageSize: Int
+    fieldSort: String
+    sortBy: String
+    totalPages: Int
+    totalElements: Int
+    list: [User]
+    filters: [Filter]
+}
+
+input CollaboratorForUser {
+    id: ID
+    name: String!
+    firstSurname: String!
+    secondSurname: String
+    birthdate: String
+    phoneNumber: String
+    email: String
+    address: NewAddress
+}
+
+input RolesForUser {
+    id: ID!
+}
+
+input BranchForUser {
+    id: ID!
+}
+
+input NewUser {
+    email: String!
+    username: String!
+    password: String
+    roles: [RolesForUser]
+    branches: [BranchForUser]
+    collaborator: CollaboratorForUser
+    superUser: Boolean!
+}
+
+input UpdateUser {
+    id: ID!
+    email: String!
+    username: String!
+    password: String
+    roles: [RolesForUser]
+    branches: [BranchForUser]
+    collaborator: UpdateCollaborator
+    superUser: Boolean!
+    alive: Boolean!
+    createdBy: String!
+    createdDate: String!
+    lastModifiedBy: String!
+    lastModifiedDate: String!
+}

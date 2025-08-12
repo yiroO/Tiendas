@@ -1,0 +1,58 @@
+type Branch {
+    id: ID!
+    costCenter: String!
+    manager: String!
+    attention: String!
+    recipient: String
+    phoneNumber: String
+    email: String
+    address: Address
+    alive: Boolean
+    createdBy: String
+    createdDate: String
+    lastModifiedBy: String
+    lastModifiedDate: String
+}
+
+type BaseResponseBranch {
+    title: String!
+    message: String
+    data: Branch
+}
+
+type CustomPaginationBranch {
+    pageNumber: Int
+    pageSize: Int
+    fieldSort: String
+    sortBy: String
+    totalPages: Int
+    totalElements: Int
+    list: [Branch]
+    filters: [Filter]
+}
+
+input NewBranch {
+    costCenter: String!
+    manager: String!
+    attention: String!
+    recipient: String
+    phoneNumber: String
+    email: String
+    address: NewAddress!
+}
+
+input UpdateBranch {
+    id: ID!
+    costCenter: String!
+    manager: String!
+    attention: String!
+    recipient: String
+    phoneNumber: String
+    email: String
+    address: UpdateAddress!
+    alive: Boolean!
+    createdBy: String!
+    createdDate: String!
+    lastModifiedBy: String!
+    lastModifiedDate: String!
+}

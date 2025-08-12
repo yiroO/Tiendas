@@ -1,0 +1,58 @@
+type Collaborator {
+    id: ID!
+    name: String!
+    firstSurname: String!
+    secondSurname: String
+    birthdate: String
+    phoneNumber: String
+    email: String
+    address: Address
+    alive: Boolean
+    createdBy: String
+    createdDate: String
+    lastModifiedBy: String
+    lastModifiedDate: String
+}
+
+type BaseResponseCollaborator {
+    title: String!
+    message: String
+    data: Collaborator
+}
+
+type CustomPaginationCollaborator {
+    pageNumber: Int
+    pageSize: Int
+    fieldSort: String
+    sortBy: String
+    totalPages: Int
+    totalElements: Int
+    list: [Collaborator]
+    filters: [Filter]
+}
+
+input NewCollaborator {
+    name: String!
+    firstSurname: String!
+    secondSurname: String
+    birthdate: String
+    phoneNumber: String
+    email: String
+    address: NewAddress
+}
+
+input UpdateCollaborator {
+    id: ID!
+    name: String!
+    firstSurname: String!
+    secondSurname: String
+    birthdate: String
+    phoneNumber: String
+    email: String
+    address: UpdateAddress
+    alive: Boolean!
+    createdBy: String!
+    createdDate: String!
+    lastModifiedBy: String!
+    lastModifiedDate: String!
+}

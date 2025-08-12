@@ -1,0 +1,45 @@
+type SystemValue {
+    id: ID!
+    type: String!
+    value: String!
+    showValue: String!
+    alive: Boolean
+    createdBy: String
+    createdDate: String
+    lastModifiedBy: String
+    lastModifiedDate: String
+}
+
+type BaseResponseSystemValue {
+    title: String!
+    message: String
+    data: SystemValue
+}
+
+type CustomPaginationSystemValue {
+    pageNumber: Int
+    pageSize: Int
+    fieldSort: String
+    sortBy: String
+    totalPages: Int
+    totalElements: Int
+    list: [SystemValue]
+    filters: [Filter]
+}
+
+input NewSystemValue {
+    type: String!
+    value: String!
+    showValue: String!
+}
+input UpdateSystemValue {
+    id: ID!
+    type: String!
+    value: String!
+    showValue: String!
+    alive: Boolean!
+    createdBy: String!
+    createdDate: String!
+    lastModifiedBy: String!
+    lastModifiedDate: String!
+}

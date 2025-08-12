@@ -1,0 +1,73 @@
+type Role {
+    id: ID!
+    name: String!
+    description: String!
+    accesses: [RoleAccess!]!
+    alive: Boolean
+    createdBy: String
+    createdDate: String
+    lastModifiedBy: String
+    lastModifiedDate: String
+}
+
+type RoleAccess {
+    id: ID!
+    module: String!
+    permissions: [String!]!
+    alive: Boolean
+    createdBy: String
+    createdDate: String
+    lastModifiedBy: String
+    lastModifiedDate: String
+}
+
+type BaseResponseRole {
+    title: String!
+    message: String
+    data: Role
+}
+
+type CustomPaginationRole {
+    pageNumber: Int
+    pageSize: Int
+    fieldSort: String
+    sortBy: String
+    totalPages: Int
+    totalElements: Int
+    list: [Role]
+    filters: [Filter]
+}
+
+input NewRole {
+    name: String!
+    description: String!
+    accesses: [NewRoleAccess]!
+}
+
+input NewRoleAccess {
+    module: String!
+    permissions: [String!]!
+}
+
+input UpdateRole {
+    id: ID!
+    name: String!
+    description: String!
+    accesses: [UpdateRoleAccess]!
+    alive: Boolean!
+    createdBy: String!
+    createdDate: String!
+    lastModifiedBy: String!
+    lastModifiedDate: String!
+}
+
+input UpdateRoleAccess {
+    id: ID
+    module: String!
+    permissions: [String!]!
+    alive: Boolean
+    createdBy: String
+    createdDate: String
+    lastModifiedBy: String
+    lastModifiedDate: String
+}
